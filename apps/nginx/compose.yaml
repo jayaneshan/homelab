@@ -1,0 +1,24 @@
+services:
+  nginx:
+    container_name: nginx
+    image: nginx:stable-alpine
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - /srv/config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /srv/config/nginx/sites-available:/etc/nginx/sites-available:ro
+      - /srv/config/nginx/sites-enabled:/etc/nginx/sites-enabled:ro
+      - /srv/data/nginx/html:/usr/share/nginx/html:ro
+      - /srv/data/nginx/logs:/var/log/nginx
+      - /srv/certs/hadpixi.com:/etc/nginx/certs:ro
+      - /srv/config/nginx/snippets:/etc/nginx/snippets:ro
+    networks:
+      - hadpixi-network
+
+networks:
+  hadpixi-network:
+    external: true

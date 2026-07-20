@@ -1,0 +1,21 @@
+services:
+  biotune:
+    container_name: biotune
+    build: .
+
+    restart: unless-stopped
+
+    working_dir: /app
+
+    volumes:
+      - /srv/data/biotune:/app
+
+    expose:
+      - "5000"
+
+    networks:
+      - hadpixi-network
+
+networks:
+  hadpixi-network:
+    external: true

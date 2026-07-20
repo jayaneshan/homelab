@@ -1,0 +1,19 @@
+services:
+  ddns:
+    container_name: ddns
+    image: favonia/cloudflare-ddns:latest
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      - CLOUDFLARE_API_TOKEN=${CF_API_TOKEN}
+      - DOMAINS=home.hadpixi.com
+
+    networks:
+      - hadpixi-network
+
+networks:
+  hadpixi-network:
+    external: true
